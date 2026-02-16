@@ -1,0 +1,43 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mars-gallery" text="Volver"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Favoritos</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home">
+        <ion-icon name="home-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  
+  <ion-list lines="none" class="transparent-list">
+    @for (photo of savedPhotos; track $index) {
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <ion-img [src]="photo.img_src"></ion-img>
+        </ion-thumbnail>
+        
+        <ion-label>
+          <h2>{{ photo.rover?.name }}</h2>
+          <p>{{ photo.camera?.full_name }}</p>
+        </ion-label>
+
+        <ion-button fill="clear" slot="end" (click)="deletePhoto(photo)">
+          <ion-icon name="trash" slot="icon-only" color="danger"></ion-icon>
+        </ion-button>
+      </ion-item>
+    } @empty {
+      <div class="ion-text-center ion-padding empty-state">
+        <ion-icon name="planet-outline" style="font-size: 80px;"></ion-icon>
+        <h3>El vacío estelar...</h3>
+        <p>Aún no has guardado tus descubrimientos favoritos.</p>
+      </div>
+    }
+  </ion-list>
+
+</ion-content>

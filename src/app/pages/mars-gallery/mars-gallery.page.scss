@@ -1,0 +1,117 @@
+:host {
+  --deep-nebula: #2D1B4E;
+  --cosmic-pink: #E0B0FF;
+  --saturn-gold: #E8C39E;
+  --astronaut-mist: #F0F8FF;
+  --twilight-purple: #9370DB;
+  --ether-teal: #A8E6CF;
+}
+
+/* ---------- NAVBAR ---------- */
+ion-toolbar {
+  --background: rgba(45, 27, 78, 0.9);
+  --color: var(--cosmic-pink);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  ion-back-button,
+  ion-button {
+    --color: var(--saturn-gold);
+  }
+}
+
+/* Estrella de favoritos */
+.star-icon {
+  filter: drop-shadow(0 0 6px var(--saturn-gold));
+  transition: transform 0.3s ease;
+}
+
+/* ---------- SPINNER ---------- */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* ---------- TARJETA ---------- */
+.mars-card {
+  background: rgba(45, 27, 78, 0.4);
+  border-radius: 24px;
+  border: 1px solid rgba(224, 176, 255, 0.15);
+  margin: 10px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    height: 32px;
+    background: radial-gradient(circle, var(--twilight-purple) 0%, transparent 70%);
+    filter: blur(16px);
+    opacity: 0.6;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--cosmic-pink);
+
+    &::after {
+      opacity: 0.9;
+      background: radial-gradient(circle, var(--cosmic-pink) 0%, transparent 70%);
+    }
+  }
+}
+
+/* ---------- IMAGEN ---------- */
+.img-container {
+  height: 160px;
+  overflow: hidden;
+}
+
+ion-img::part(image) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- TEXTO ---------- */
+ion-card-header {
+  padding: 12px;
+  text-align: center;
+  background: linear-gradient(
+    to top,
+    rgba(147, 112, 219, 0.25),
+    transparent
+  );
+}
+
+ion-card-subtitle {
+  color: var(--ether-teal);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+ion-card-title {
+  color: var(--astronaut-mist);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* ---------- DIVIDER ---------- */
+.aesthetic-divider {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--cosmic-pink);
+  opacity: 0.85;
+  text-shadow: 0 0 8px var(--twilight-purple);
+}

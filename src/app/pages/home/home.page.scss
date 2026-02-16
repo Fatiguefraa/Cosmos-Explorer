@@ -1,0 +1,187 @@
+/* =========================================
+   VARIABLES DE COLOR – PALETA PERSONALIZADA
+   Se definen en :host para reutilizarlas
+   en toda la vista y mantener consistencia
+========================================= */
+:host {
+  --deep-nebula: #2D1B4E;        /* Fondo principal oscuro */
+  --twilight-purple: #9370DB;   /* Morado galáctico */
+  --cosmic-pink: #E0B0FF;       /* Rosa cósmico */
+  --saturn-gold: #E8C39E;       /* Dorado suave */
+  --astronaut-mist: #F0F8FF;    /* Blanco azulado */
+  --ether-teal: #A8E6CF;        /* Verde etéreo */
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+ion-content {
+  --background: var(--deep-nebula);
+}
+
+/* =========================================
+   TARJETA PRINCIPAL CON EFECTO IRIDISCENTE
+   Estilo Glassmorphism + resplandor animado
+========================================= */
+ion-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0 0 24px 0;
+
+  /* Sombra profunda para efecto flotante */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+  position: relative;
+  z-index: 1;
+  overflow: visible; /* Permite que el brillo sobresalga */
+  transition: transform 0.3s ease;
+
+  /* Capa oculta del resplandor multicolor */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+
+    background: linear-gradient(
+      45deg,
+      var(--twilight-purple),
+      var(--cosmic-pink),
+      var(--ether-teal),
+      var(--saturn-gold)
+    );
+
+    background-size: 400% 400%;
+    border-radius: 26px;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(12px);
+    transition: opacity 0.5s ease;
+  }
+
+  /* Elevación y activación del brillo al pasar el cursor */
+  &:hover {
+    transform: translateY(-5px);
+
+    &::before {
+      opacity: 0.7;
+      animation: nebula-glow 3s linear infinite;
+    }
+  }
+}
+
+/* Animación del degradado (efecto nebulosa) */
+@keyframes nebula-glow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   CONTENEDOR DE IMAGEN
+   Evita estiramiento y mantiene proporción
+========================================= */
+.image-wrapper {
+  width: 100%;
+  height: 300px;
+
+  /* Centrado de la imagen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+
+  /* Bordes superiores redondeados */
+  border-radius: 24px 24px 0 0;
+
+  /* Línea decorativa inferior */
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    var(--twilight-purple),
+    var(--cosmic-pink),
+    var(--ether-teal)
+  ) 1;
+}
+
+/* Imagen con ajuste proporcional */
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Mantiene la imagen completa visible */
+  transition: transform 0.5s ease;
+}
+
+/* =========================================
+   TEXTOS DE LA TARJETA
+========================================= */
+ion-card-title {
+  color: var(--cosmic-pink);
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  /* Icono decorativo junto al título */
+  .title-icon {
+    color: var(--saturn-gold);
+    font-size: 1.2rem;
+    margin-left: 5px;
+  }
+}
+
+ion-card-subtitle {
+  color: var(--ether-teal);
+  letter-spacing: 1px;
+}
+
+/* Texto descriptivo */
+.explanation-text {
+  color: var(--astronaut-mist);
+  line-height: 1.6;
+  opacity: 0.9;
+  font-size: 0.95rem;
+  text-align: justify;
+}
+
+/* =========================================
+   GRUPO DE BOTONES
+========================================= */
+.buttons-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Botón principal (acción destacada) */
+.btn-primary {
+  --background: linear-gradient(
+    135deg,
+    var(--twilight-purple),
+    var(--cosmic-pink)
+  );
+  --border-radius: 16px;
+  --color: white;
+  height: 56px;
+  font-weight: 600;
+}
+
+/* Botón secundario (acción alternativa) */
+.btn-secondary {
+  --border-color: var(--ether-teal);
+  --color: var(--ether-teal);
+  --border-radius: 16px;
+  height: 56px;
+}
+
+/* =========================================
+   TOOLBAR SUPERIOR
+========================================= */
+ion-toolbar {
+  --background: rgba(45, 27, 78, 0.8) !important;
+  --color: var(--cosmic-pink);
+  backdrop-filter: blur(10px);
+}

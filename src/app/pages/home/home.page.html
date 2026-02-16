@@ -1,0 +1,52 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Cosmos Explorer 🚀</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-container ion-padding">
+    
+    <ion-card mode="ios">
+      <div class="image-wrapper">
+        <img [src]="apod.url" [alt]="apod.title" />
+      </div>
+
+      <ion-card-header>
+        <ion-card-subtitle>
+          {{ apod.date }}
+        </ion-card-subtitle>
+        <ion-card-title>
+          {{ apod.title }}
+          <ion-icon name="sparkles" class="title-icon"></ion-icon>
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="explanation-text">
+          {{ apod.explanation }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="buttons-group">
+      <ion-button 
+        expand="block" 
+        class="btn-primary" 
+        routerLink="/mars-gallery">
+        Explorar Marte
+        <ion-icon slot="end" name="rocket-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        class="btn-secondary" 
+        routerLink="/favorites">
+        Ver Mis Favoritos
+        <ion-icon slot="end" name="star-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

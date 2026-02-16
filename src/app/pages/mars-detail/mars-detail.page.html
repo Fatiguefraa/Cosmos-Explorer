@@ -1,0 +1,63 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mars-gallery" text=""></ion-back-button>
+    </ion-buttons>
+    
+    <ion-title>Detalle Exploración</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="addToFavorites()">
+        <ion-icon 
+          [name]="isFavorite ? 'star' : 'star-outline'" 
+          [class.is-fav]="isFavorite"
+          class="star-icon"
+          slot="icon-only">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (currentPhoto && currentPhoto.img_src) {
+    <ion-card class="glass-card">
+      <div class="detail-image-wrapper">
+        <ion-img [src]="currentPhoto.img_src" [alt]="currentPhoto.title"></ion-img>
+      </div>
+      
+      <ion-card-header>
+        <ion-card-title>{{ currentPhoto.title }}</ion-card-title>
+        <ion-card-subtitle>{{ currentPhoto.creator }}</ion-card-subtitle>
+        <p class="aesthetic-label">₊‧.°.⋆✮ Mars Mission ✮⋆.°.‧₊</p>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="description-text">{{ currentPhoto.description }}</p>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    <div class="ion-text-center">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Buscando datos en el espacio...</p>
+    </div>
+  }
+
+  @if (photos.length > 1) {
+    <div class="nav-container">
+      <ion-button fill="clear" (click)="previousPhoto()" [disabled]="currentIndex === 0">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+        Anterior
+      </ion-button>
+
+      <p class="counter-text">{{ currentIndex + 1 }} / {{ photos.length }}</p>
+
+      <ion-button fill="clear" (click)="nextPhoto()" [disabled]="currentIndex === photos.length - 1">
+        Siguiente
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  }
+
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Galería de Marte</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/favorites">
+        <ion-icon name="star" slot="icon-only" class="star-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      @for (photo of photos; track $index) {
+        <ion-col size="6" size-md="4" size-lg="3">
+          <ion-card (click)="goToDetail(photo)" class="mars-card">
+            <div class="img-container">
+              <ion-img [src]="photo.img_src" alt="Foto de Marte"></ion-img>
+            </div>
+            <ion-card-header>
+              <ion-card-subtitle>{{ photo.rover.name }}</ion-card-subtitle>
+              <ion-card-title>{{ photo.camera.full_name }}</ion-card-title>
+              <p class="aesthetic-divider">✩₊˚.⋆☾⋆⁺₊✧</p>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  @if (photos.length === 0) {
+    <div class="ion-text-center ion-padding loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <div class="loading-text">
+        <p>Cargando exploradores</p>
+      </div>
+    </div>
+  }
+</ion-content>

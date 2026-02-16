@@ -1,0 +1,246 @@
+/* =========================================
+   VARIABLES DE COLOR – PALETA "COSMIC DREAM"
+   Definidas en :host para reutilizarse
+   en toda la vista y mantener coherencia visual
+========================================= */
+:host {
+  --deep-nebula: #2D1B4E;        /* Fondo principal oscuro */
+  --twilight-purple: #9370DB;   /* Morado galáctico */
+  --cosmic-pink: #E0B0FF;       /* Rosa cósmico */
+  --saturn-gold: #E8C39E;       /* Dorado suave */
+  --astronaut-mist: #F0F8FF;    /* Blanco azulado */
+  --ether-teal: #A8E6CF;        /* Verde etéreo */
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+   Fondo oscuro con animación de estrellas
+========================================= */
+ion-content {
+  --background: var(--deep-nebula);
+  position: relative;
+
+  /* Pseudo-elemento para generar estrellas animadas */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    /* Estrellas creadas con gradientes radiales */
+    background-image: 
+      radial-gradient(2px 2px at 25px 55px, var(--astronaut-mist), transparent),
+      radial-gradient(3px 3px at 75px 120px, var(--cosmic-pink), transparent),
+      radial-gradient(2px 2px at 150px 200px, var(--saturn-gold), transparent),
+      radial-gradient(4px 4px at 220px 80px, var(--ether-teal), transparent),
+      radial-gradient(2px 2px at 320px 400px, var(--twilight-purple), transparent);
+
+    background-repeat: repeat;
+    background-size: 500px 500px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+
+    /* Animación suave de brillo */
+    animation: twinkleStars 4s infinite alternate;
+  }
+}
+
+/* Animación de parpadeo de estrellas */
+@keyframes twinkleStars {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+/* =========================================
+   TOOLBAR CON ESTILO GALÁCTICO
+========================================= */
+ion-toolbar {
+  --background: rgba(45, 27, 78, 0.8) !important;
+  --color: var(--astronaut-mist);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* Línea inferior decorativa */
+  border-bottom: 1px solid rgba(232, 195, 158, 0.2);
+
+  /* Título principal */
+  ion-title {
+    color: var(--cosmic-pink);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(224, 176, 255, 0.5);
+  }
+}
+
+/* =========================================
+   CONTENEDOR DE IMAGEN PRINCIPAL
+========================================= */
+.detail-image-wrapper {
+  width: 100%;
+  height: 350px;
+  background: rgba(0, 0, 0, 0.4);
+
+  /* Centrado de la imagen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  /* Borde degradado */
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    var(--twilight-purple),
+    var(--cosmic-pink),
+    var(--ether-teal)
+  ) 1;
+}
+
+/* Imagen con efecto de zoom suave */
+.detail-image-wrapper ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+/* =========================================
+   TARJETA TIPO GLASSMORPHISM
+   Con efecto iridiscente al hover
+========================================= */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 28px;
+  margin: 16px 0;
+
+  /* Sombra profunda */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+
+  border: 1px solid rgba(232, 195, 158, 0.15);
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+
+  /* Animación flotante */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Resplandor iridiscente */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+
+    background: linear-gradient(
+      45deg,
+      var(--twilight-purple),
+      var(--cosmic-pink),
+      var(--ether-teal),
+      var(--saturn-gold),
+      var(--twilight-purple)
+    );
+
+    background-size: 400% 400%;
+    border-radius: 31px;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(15px);
+    transition: opacity 0.4s ease;
+  }
+
+  /* Efecto al pasar el cursor */
+  &:hover {
+    transform: translateY(-8px);
+
+    &::after {
+      opacity: 0.8;
+      animation: nebula-glow 4s linear infinite;
+    }
+
+    ion-img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Animación del resplandor */
+@keyframes nebula-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   TEXTOS DE LA TARJETA
+========================================= */
+ion-card-title {
+  color: var(--cosmic-pink) !important;
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+  text-shadow: 0 0 15px rgba(224, 176, 255, 0.7);
+}
+
+ion-card-subtitle {
+  color: var(--ether-teal) !important;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.description-text {
+  color: var(--astronaut-mist);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  text-align: justify;
+  margin-top: 15px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* =========================================
+   ICONO DE FAVORITOS
+========================================= */
+.star-icon {
+  font-size: 1.8rem;
+  --color: var(--saturn-gold);
+
+  /* Estado cuando está en favoritos */
+  &.is-fav {
+    color: #FFD700 !important;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+  }
+}
+
+/* =========================================
+   NAVEGACIÓN ENTRE IMÁGENES
+========================================= */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 60px;
+
+  padding: 8px 16px !important;
+  margin-top: 20px;
+
+  border: 1px solid rgba(232, 195, 158, 0.3);
+}
+
+/* Contador de imágenes */
+.counter-text {
+  color: var(--astronaut-mist);
+  background: rgba(147, 112, 219, 0.2);
+  padding: 6px 18px;
+  border-radius: 40px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+}
+
+/* Botones de navegación */
+ion-button {
+  --color: var(--saturn-gold);
+}
